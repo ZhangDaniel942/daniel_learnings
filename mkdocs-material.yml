@@ -4,6 +4,9 @@ site_url: https://zhangdaniel942.github.io/daniel_learnings/
 
 docs_dir: docs
 
+hooks:
+  - hooks/fix_image_paths.py
+
 repo_name: Daniel学习笔记
 repo_url: https://github.com/ZhangDaniel942/daniel_learnings
 edit_uri: edit/main/docs/
