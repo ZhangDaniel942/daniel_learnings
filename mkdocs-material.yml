@@ -97,10 +97,7 @@ plugins:
 nav:
   - 作者: index.md
 
-  - todo :
-      - todo/index.md
-
-  - 学习 :
+  - 个人学习 :
     - ML笔记:
       - ai_learning_log/reinforce_learning/day01_MDP及策略梯度.md
     - LLM笔记:
@@ -108,9 +105,7 @@ nav:
     - RL笔记:
       - ai_learning_log/reinforce_learning/day01_MDP及策略梯度.md
 
-
-
-  - Blog:
+  - 博客文章:
       - 全部: blog/index.md
 
-  - Tags: tags.md
+  - 文章索引: tags.md
