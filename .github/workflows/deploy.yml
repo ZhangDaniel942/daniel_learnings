@@ -1,17 +1,16 @@
-name: Deploy MkDocs to GitHub Pages
+name: Deploy Quartz site to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
-      - docs/**
-      - overrides/**
-      - mkdocs.yml
-      - mkdocs-material.yml
-      - ../../bak/mkdocs-classic.yml
-      - ../../bak/mkdocs-readthedocs.yml
-      - docs/a00_acode/**
-      - ../../docs/demo/js/**
+      - content/**
+      - quartz/**
+      - quartz.config.ts
+      - quartz.layout.ts
+      - package.json
+      - package-lock.json
+      - tsconfig.json
       - .github/workflows/deploy.yml
   workflow_dispatch:
 
@@ -26,31 +25,26 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 0 # Fetch all history for git info
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@v4
         with:
-          python-version: '3.12'
+          node-version: 22
 
-      - name: Install dependencies
-        run: |
-          pip install --upgrade pip
-          pip install \
-            mkdocs==1.6.1 \
-            mkdocs-material==9.7.6 \
-            mkdocs-material-extensions==1.3.1
+      - name: Install Dependencies
+        run: npm ci
 
-      - name: Build site
-        run: mkdocs build --clean
+      - name: Build Quartz
+        run: npx quartz build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: public
 
   deploy:
     needs: build

@@ -260,3 +260,10 @@ dataset_dict.json
 
 
 /site/
+
+# ---------- Quartz ----------
+node_modules/
+public/
+.quartz-cache/
+prof/
+tsconfig.tsbuildinfo
